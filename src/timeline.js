@@ -58,13 +58,13 @@ export function getShotState(t) {
     camTarget = lerpVec3([-4.0, 5.5, -12], [0, 10.5, -8.0], u);
     fov = lerp(39, 36, u);
   } else if (time < 34.8) {
-    // S4: Wider & slightly elevated 52mm cutaway orbit showing full piston + folding arms without top cropping
+    // S4: Wider 38deg cutaway orbit showing internal piston + sliding collar + unfolding folding arms cleanly
     const u = smootherstep(26.2, 34.8, time);
     const ang = lerp(0.84, 0.28, u);
-    const rad = lerp(18.8, 16.5, u);
-    camPos = [Math.sin(ang) * rad, lerp(14.8, 12.6, u), Math.cos(ang) * rad];
-    camTarget = [0, lerp(13.0, 12.6, u), 0];
-    fov = 33;
+    const rad = lerp(21.5, 19.0, u);
+    camPos = [Math.sin(ang) * rad, lerp(14.5, 13.0, u), Math.cos(ang) * rad];
+    camTarget = [0, lerp(13.4, 13.8, u), 0];
+    fov = 38;
   } else if (time < 44.1) {
     // S5: Low upward angle beneath translucent sand-toned PTFE canopy
     const u = smootherstep(34.8, 44.1, time);
@@ -80,14 +80,14 @@ export function getShotState(t) {
   } else if (time < 64.7) {
     // S7: SIGNATURE SHOT — Crane rise under & out past blooming vaults so crowds, mist plumes, shaded marble & canopy wave ALL read together!
     const u = smootherstep(55.2, 64.7, time);
-    camPos = lerpVec3([-8.5, 2.2, 13.8], [-21.0, 11.6, 38.5], u);
-    camTarget = lerpVec3([2.0, 8.5, -14.0], [-2.0, 9.6, -18.0], u);
+    camPos = lerpVec3([-8.5, 2.2, 13.8], [-22.0, 9.2, 37.5], u);
+    camTarget = lerpVec3([2.0, 8.5, -14.0], [-4.0, 10.6, -24.0], u);
     fov = lerp(49, 44, u);
   } else {
     // S8: Serene pull-back framing closed mosaic pillars + Green Dome against twilight
     const u = smootherstep(64.7, 77.5, time);
-    camPos = lerpVec3([-21.0, 11.6, 38.5], [14.5, 11.8, 41.0], u);
-    camTarget = lerpVec3([-2.0, 9.6, -18.0], [-10.0, 14.5, -45.0], u);
+    camPos = lerpVec3([-22.0, 9.2, 37.5], [14.5, 11.8, 41.0], u);
+    camTarget = lerpVec3([-4.0, 10.6, -24.0], [-10.0, 14.5, -45.0], u);
     fov = lerp(44, 38, u);
   }
 
@@ -107,9 +107,9 @@ export function getShotState(t) {
     neighborOpen = pOpen;
     pilot12Glow = Math.sin(smoothstep(18.6, 22.4, time) * Math.PI);
   } else if (time < 34.8) {
-    // S4: Hero mast cutaway & hydraulic arm actuation (0.06 -> 0.68) while neighbors stay cleanly closed
-    cutaway = smoothstep(26.8, 28.4, time) * (1.0 - smoothstep(33.8, 34.8, time));
-    heroOpen = lerp(0.06, 0.68, smootherstep(28.8, 33.8, time));
+    // S4: Hero mast cutaway & hydraulic arm actuation (0.24 -> 0.78) so arms & toggle links visibly spread outside skirt
+    cutaway = smoothstep(26.6, 28.0, time) * (1.0 - smoothstep(33.8, 34.8, time));
+    heroOpen = lerp(0.24, 0.78, smootherstep(27.5, 33.6, time));
     neighborOpen = 0.0;
   } else if (time < 44.1) {
     // S5: Underside PTFE inspection (0.68 -> 0.92)

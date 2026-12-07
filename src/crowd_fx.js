@@ -52,13 +52,16 @@ export function createWorshippers() {
       sz = iz * DIMS.gridPitch + 4.8;
     }
 
-    // Sunlit / perimeter start position (along outer courtyard or colonnade edge)
+    // Sunlit / perimeter start position (along outer courtyard or colonnade edge, clear of S1 camera zone)
     const nearWall = i < 95;
     let hx = nearWall ? (rng() - 0.5) * 85 : sx + (rng() - 0.5) * 28;
     let hz = nearWall ? DIMS.colonnadeZ + 3.8 + rng() * 5.0 : sz + (rng() - 0.5) * 28;
+    if (hx < -5 && hz > 10) {
+      hx = Math.abs(hx) + 4;
+    }
     if (!isClearOfColumns(hx, hz)) {
       hx = (rng() - 0.5) * 65;
-      hz = 8.0 + rng() * 24.0;
+      hz = -18.0 + rng() * 24.0;
     }
 
     const scaleY = 0.92 + rng() * 0.14;

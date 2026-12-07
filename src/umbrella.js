@@ -48,14 +48,12 @@ function createCanopyGeometry() {
 
 function armTipPosition(sectorIndex, openFrac, rimY) {
   const { angle, isCorner, openRadius } = getArmDirection(sectorIndex);
-  const foldedR = isCorner ? 0.56 : 0.50;
-  // Folded arm tips tuck cleanly INSIDE the upper canopy collar (y=20.8m) below finial (21.7m)
-  const foldedY = DIMS.closedHeight - 0.9;
+  const foldedR = isCorner ? 0.38 : 0.34;
+  // Folded arm tips tuck cleanly INSIDE the pleated canopy cone (y=20.6m) below finial (21.7m)
+  const foldedY = DIMS.closedHeight - 1.1;
   const openTipY = isCorner ? rimY + 0.12 : rimY - 0.34;
-  // Non-linear kinetic curve: arms swing outward while articulated upper elbow extends
   const spread = Math.sin(openFrac * Math.PI * 0.5);
   const r = lerp(foldedR, openRadius, spread);
-  // Subtle upward arc during mid-swing so arms clear mast collar smoothly
   const arcLift = Math.sin(openFrac * Math.PI) * 1.45;
   const y = lerp(foldedY, openTipY, openFrac * openFrac * (3 - 2 * openFrac)) + arcLift;
   return {
@@ -73,53 +71,43 @@ function updateCanopyVertices(geom, openFrac, rimY, breezeTime, breezeAmp) {
   const cols = SECTORS * SUB_ARC + 1;
   const rows = RINGS + 1;
 
-  // Central crown wraps cleanly down into closed bud (y=21.1m) or settles to vault peak when open
-  const crownY = lerp(DIMS.closedHeight - 0.55, rimY + 2.35, openFrac);
+  const crownY = lerp(DIMS.closedHeight - 0.45, rimY + 2.35, openFrac);
   const crownR = lerp(0.32, 0.85, openFrac);
 
-  // Precompute the 8 arm tip coords + outer fabric wrap radius
   const tips = [];
   for (let s = 0; s < SECTORS; s++) {
     tips.push(armTipPosition(s, openFrac, rimY));
   }
 
   for (let r = 0; r < rows; r++) {
-    const u = r / RINGS; // 0 = inner hub crown, 1 = outer perimeter cable
+    const u = r / RINGS;
     for (let c = 0; c < cols; c++) {
       const s = Math.min(SECTORS - 1, Math.floor(c / SUB_ARC));
       const localFrac = (c - s * SUB_ARC) / SUB_ARC;
       const tipA = tips[s];
       const tipB = tips[(s + 1) % SECTORS];
 
-      // Straight square perimeter interpolation between adjacent arm tips!
-      // When closed (openFrac -> 0), fabric wraps cleanly OUTSIDE folded steel arms (r ~ 0.72m down to y=14.6m)
-      const wrapExpand = (1.0 - openFrac) * 0.24;
+      // Closed fabric wraps generously OUTSIDE folded steel arms (r ~ 0.84m vs arm 0.38m) -> zero Z-fighting!
+      const wrapExpand = (1.0 - openFrac) * 1.15;
       const outerX = lerp(tipA.x, tipB.x, localFrac) * (1 + wrapExpand);
       const outerZ = lerp(tipA.z, tipB.z, localFrac) * (1 + wrapExpand);
-      // Catenary edge scallop sag between two adjacent arm tips; drops cleanly down to mosaic collar (14.4m) when folded
       const edgeArch = Math.sin(localFrac * Math.PI);
-      const tipDrop = (1.0 - openFrac) * 6.5;
-      const outerY = lerp(tipA.y, tipB.y, localFrac) - tipDrop - edgeArch * lerp(0.08, 0.42, openFrac);
+      const tipDrop = (1.0 - openFrac) * 5.8;
+      const outerY = lerp(tipA.y, tipB.y, localFrac) - tipDrop - edgeArch * lerp(0.06, 0.42, openFrac);
 
       const ang = lerp(tipA.angle, tipA.angle + Math.PI / 4, localFrac);
       const innerX = Math.cos(ang) * crownR;
       const innerZ = Math.sin(ang) * crownR;
 
-      // Radial catenary sag (taut inverted chalice when open, sleek tapered vertical bud when closed)
-      const radCurve = Math.pow(u, lerp(0.82, 0.94, openFrac));
+      const radCurve = Math.pow(u, lerp(0.75, 0.94, openFrac));
       let x = lerp(innerX, outerX, radCurve);
       let z = lerp(innerZ, outerZ, radCurve);
 
-      // Chalice/tulip vault profile: dips gently when open, hugs mast smoothly outward when closed
-      const chaliceDip = Math.sin(u * Math.PI) * lerp(-0.18, 1.38, openFrac);
-      // Crisp vertical pleat ribs when folded (stays OUTSIDE arm radius >= 0.62m so steel never pokes out!)
-      const pleat = Math.sin(localFrac * Math.PI) * (1.0 - openFrac) * u * 0.16;
-      const radialDirX = Math.cos(ang);
-      const radialDirZ = Math.sin(ang);
-      x += radialDirX * pleat;
-      z += radialDirZ * pleat;
+      const chaliceDip = Math.sin(u * Math.PI) * lerp(-0.22, 1.38, openFrac);
+      const pleat = Math.sin(localFrac * Math.PI) * (1.0 - openFrac) * u * 0.14;
+      x += Math.cos(ang) * pleat;
+      z += Math.sin(ang) * pleat;
 
-      // Subtle living desert breeze flutter when open
       const flutter =
         breezeAmp *
         openFrac *
@@ -128,12 +116,10 @@ function updateCanopyVertices(geom, openFrac, rimY, breezeTime, breezeAmp) {
         Math.sin(breezeTime * 2.4 + s * 1.1 + u * 3.0) *
         0.10;
 
-      // Lift canopy slightly above steel arms (+0.18m along mid-span) so steel arms never poke through top cloth!
-      const clothClearance = Math.sin(u * Math.PI) * openFrac * 0.22;
-      const y = lerp(crownY, outerY, Math.pow(u, 1.10)) - chaliceDip + clothClearance + flutter;
+      const clothClearance = Math.sin(u * Math.PI) * openFrac * 0.24;
+      const y = lerp(crownY, outerY, Math.pow(u, 1.08)) - chaliceDip + clothClearance + flutter;
 
-      const idx = r * cols + c;
-      posAttr.setXYZ(idx, x, y, z);
+      posAttr.setXYZ(r * cols + c, x, y, z);
     }
   }
   posAttr.needsUpdate = true;
@@ -241,8 +227,8 @@ export function createDetailedUmbrella(mats, { rimY = DIMS.openRimLow, cutawayCa
   uplightBand.position.y = 6.08;
   group.add(uplightBand);
 
-  // 3. Internal Hydraulic Core (always inside y = 6.0 .. 15.8m, visible when cutaway doors open!)
-  const innerCore = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 9.6, 16), mats.steel);
+  // 3. Internal Hydraulic Core (sleeker radius 0.22m so folded arms clear cleanly outside!)
+  const innerCore = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 9.6, 16), mats.steel);
   innerCore.position.y = 10.8;
   group.add(innerCore);
 
@@ -347,12 +333,12 @@ export function createDetailedUmbrella(mats, { rimY = DIMS.openRimLow, cutawayCa
       const cosA = Math.cos(part.angle);
       const sinA = Math.sin(part.angle);
 
-      const shoulder = new THREE.Vector3(cosA * 0.48, shoulderY, sinA * 0.48);
-      const elbowR = lerp(0.56, tip.r * 0.56, Math.sin(o * Math.PI * 0.5));
-      const elbowY = lerp(shoulderY + 3.4, lerp(shoulderY, tip.y, 0.44) - 0.68, o);
+      const shoulder = new THREE.Vector3(cosA * 0.34, shoulderY, sinA * 0.34);
+      const elbowR = lerp(0.42, tip.r * 0.56, Math.sin(o * Math.PI * 0.5));
+      const elbowY = lerp(shoulderY + 3.2, lerp(shoulderY, tip.y, 0.44) - 0.68, o);
       const elbow = new THREE.Vector3(cosA * elbowR, elbowY, sinA * elbowR);
       const tipV = new THREE.Vector3(tip.x, tip.y - o * 0.24, tip.z);
-      const collarAttach = new THREE.Vector3(cosA * 0.46, collarY, sinA * 0.46);
+      const collarAttach = new THREE.Vector3(cosA * 0.44, collarY, sinA * 0.44);
 
       orientSegment(part.primary, shoulder, elbow, 1.0);
       orientSegment(part.secondary, elbow, tipV, 0.84);
