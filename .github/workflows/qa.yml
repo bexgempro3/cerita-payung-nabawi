@@ -1,0 +1,66 @@
+name: Cinecode QA & Look-Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode: lookdev or qa"
+        required: true
+        type: choice
+        options:
+          - lookdev
+          - qa
+        default: lookdev
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies & Chromium headless shell
+        run: |
+          npm install
+          npx playwright-core install chromium-headless-shell
+          python3 -m pip install --quiet numpy scipy soundfile
+
+      - name: Run Look-Dev stills & model sheet
+        if: ${{ inputs.mode == 'lookdev' }}
+        run: |
+          node scripts/still.mjs . 3.2 29.8 62.5 --size 1280x720 --angle swiftshader --out out/lookdev
+          node scripts/still.mjs . 0 2 5 8 --size 1280x720 --scale 0.5 --angle swiftshader --q mode=sheet --sheet out/lookdev/model-sheet.jpg
+
+      - name: Fetch CC0 SFX, mix audio & run Contact-Sheet QA
+        if: ${{ inputs.mode == 'qa' }}
+        run: |
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/112/112296_1330135-hq.mp3" --trim 0:18 --out assets/sfx/desert_wind.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/444/444900_8541784-hq.mp3" --trim 0:18 --out assets/sfx/crowd_murmur.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/442/442259_9126624-hq.mp3" --trim 0:3.5 --out assets/sfx/hydraulic.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/211/211096_1038806-hq.mp3" --trim 0:4.5 --out assets/sfx/steam_hiss.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/389/389170_7268131-hq.mp3" --out assets/sfx/fabric_flap.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/435/435829_8913961-hq.mp3" --trim 0:3 --out assets/sfx/fabric_swish.wav
+          node scripts/events.mjs . --angle swiftshader --out audio/events.json
+          python3 audio/mix.py
+          node scripts/still.mjs . --count 9 --size 1280x720 --scale 0.5 --angle swiftshader --sheet out/qa/contact-scenes.jpg
+          node scripts/still.mjs . --range 57.5:60.5:0.6 --size 1280x720 --scale 0.5 --angle swiftshader --sheet out/qa/contact-motion.jpg
+          node scripts/still.mjs . 18.5 31.0 61.5 72.5 --size 1280x720 --scale 0.75 --angle swiftshader --sheet style-ref.jpg
+
+      - name: Upload Look-Dev / QA artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-output-${{ inputs.mode }}
+          retention-days: 1
+          if-no-files-found: ignore
+          path: |
+            out/lookdev/
+            out/qa/
+            style-ref.jpg
+            audio/events.json

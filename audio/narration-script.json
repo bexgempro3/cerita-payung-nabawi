@@ -1,0 +1,39 @@
+{
+  "voice": "Charon",
+  "lang": "id",
+  "defaultStyle": "calm warm Indonesian documentary",
+  "scenes": [
+    {
+      "style": "warm measured opening",
+      "text": "Di Madinah, matahari siang memanggang marmer pelataran hingga di atas empat puluh lima derajat."
+    },
+    {
+      "style": "observational steady pace",
+      "text": "Saat ratusan ribu jemaah memenuhi halaman luar, hamparan batu putih itu memantulkan panas tanpa ampun."
+    },
+    {
+      "style": "clear historical storytelling",
+      "text": "Awal sembilan puluhan, arsitek Bodo Rasch menguji dua belas payung mekanis, cikal bakal dua ratus lima puluh payung raksasa hari ini."
+    },
+    {
+      "style": "crisp engineering clarity",
+      "text": "Tiap menara menopang empat puluh ton baja dengan lengan lipat Liebherr dan kain serat kaca berlapis Teflon."
+    },
+    {
+      "style": "calm explanatory nuance",
+      "text": "Warna krem pasir dipilih secara cermat, memantulkan terik tanpa menyilaukan mata sekaligus menjaga teduh tetap hangat dipandang."
+    },
+    {
+      "style": "articulate precise pacing",
+      "text": "Tiangnya dirancang berselang tinggi, empat belas koma empat dan lima belas koma tiga meter, membuat bentangan dua puluh lima meternya saling bertaut rapi tanpa beradu."
+    },
+    {
+      "style": "uplifting expansive wonder",
+      "text": "Tiap pagi, semuanya mekar serempak dalam tiga menit, memangkas suhu terasa delapan derajat dengan hembusan kabut air."
+    },
+    {
+      "style": "serene contemplative closing",
+      "text": "Ketika senja turun atau angin menguat, sensor otomatis melipatnya kembali menjadi pilar mozaik di hadapan Kubah Hijau."
+    }
+  ]
+}

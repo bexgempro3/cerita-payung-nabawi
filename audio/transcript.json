@@ -1,0 +1,1064 @@
+{
+  "model": "whisper-large-v3",
+  "duration": 74.38000128,
+  "text": " Di Madinah, matahari siang memanggang marmer pelataran hingga di atas 45 derajat. Saat ratusan ribu jemaah memenuhi halaman luar, hamparan batu putih itu memantulkan panas tanpa ampun. Awal 90-an, arsitek Bodo Rasch menguji 12 payung mekanis, cikal bakal 250 payung raksasa hari ini. Tiap menara, menopang 40 ton baja dengan lengan lipat Liebherr dan kain serat kaca berlapis teflon. Warna krem pasir dipilih secara cermat, memantulkan terik tanpa menyilaukan mata, sekaligus menjaga teduh tetap hangat dipandang. Tiangnya dirancang berselang tinggi, 14,4 dan 15,3 meter, membuat bentangan 25 meternya saling bertaut rapi tanpa beradu. Tiap pagi, semuanya mekar serempak dalam 3 menit, memangkas suhu terasa 8 derajat dengan hembusan kabut air. Ketika senja turun atau angin menguat, sensor otomatis melipatnya kembali menjadi pilar mozaik di hadapan kubah hijau.",
+  "words": [
+    {
+      "word": "Di",
+      "start": 0,
+      "end": 0.16
+    },
+    {
+      "word": "Madinah,",
+      "start": 0.16,
+      "end": 1.52
+    },
+    {
+      "word": "matahari",
+      "start": 1.52,
+      "end": 1.9
+    },
+    {
+      "word": "siang",
+      "start": 1.9,
+      "end": 2.34
+    },
+    {
+      "word": "memanggang",
+      "start": 2.34,
+      "end": 3.26
+    },
+    {
+      "word": "marmer",
+      "start": 3.26,
+      "end": 3.76
+    },
+    {
+      "word": "pelataran",
+      "start": 3.76,
+      "end": 4.44
+    },
+    {
+      "word": "hingga",
+      "start": 4.44,
+      "end": 4.92
+    },
+    {
+      "word": "di",
+      "start": 4.92,
+      "end": 5.18
+    },
+    {
+      "word": "atas",
+      "start": 5.18,
+      "end": 5.34
+    },
+    {
+      "word": "45",
+      "start": 5.34,
+      "end": 6.28
+    },
+    {
+      "word": "derajat.",
+      "start": 6.28,
+      "end": 6.82
+    },
+    {
+      "word": "Saat",
+      "start": 8.54,
+      "end": 8.8
+    },
+    {
+      "word": "ratusan",
+      "start": 8.8,
+      "end": 9.16
+    },
+    {
+      "word": "ribu",
+      "start": 9.16,
+      "end": 9.54
+    },
+    {
+      "word": "jemaah",
+      "start": 9.54,
+      "end": 9.94
+    },
+    {
+      "word": "memenuhi",
+      "start": 9.94,
+      "end": 10.46
+    },
+    {
+      "word": "halaman",
+      "start": 10.46,
+      "end": 10.78
+    },
+    {
+      "word": "luar,",
+      "start": 10.78,
+      "end": 11.86
+    },
+    {
+      "word": "hamparan",
+      "start": 11.86,
+      "end": 12.32
+    },
+    {
+      "word": "batu",
+      "start": 12.32,
+      "end": 12.6
+    },
+    {
+      "word": "putih",
+      "start": 12.6,
+      "end": 12.8
+    },
+    {
+      "word": "itu",
+      "start": 12.8,
+      "end": 13.14
+    },
+    {
+      "word": "memantulkan",
+      "start": 13.14,
+      "end": 14.02
+    },
+    {
+      "word": "panas",
+      "start": 14.02,
+      "end": 14.72
+    },
+    {
+      "word": "tanpa",
+      "start": 14.72,
+      "end": 15.04
+    },
+    {
+      "word": "ampun.",
+      "start": 15.04,
+      "end": 15.36
+    },
+    {
+      "word": "Awal",
+      "start": 16.7,
+      "end": 16.92
+    },
+    {
+      "word": "90-an,",
+      "start": 16.92,
+      "end": 18.32
+    },
+    {
+      "word": "arsitek",
+      "start": 18.32,
+      "end": 18.7
+    },
+    {
+      "word": "Bodo",
+      "start": 18.7,
+      "end": 19.12
+    },
+    {
+      "word": "Rasch",
+      "start": 19.12,
+      "end": 19.62
+    },
+    {
+      "word": "menguji",
+      "start": 19.62,
+      "end": 20.2
+    },
+    {
+      "word": "12",
+      "start": 20.2,
+      "end": 20.76
+    },
+    {
+      "word": "payung",
+      "start": 20.76,
+      "end": 21.06
+    },
+    {
+      "word": "mekanis,",
+      "start": 21.06,
+      "end": 22.32
+    },
+    {
+      "word": "cikal",
+      "start": 22.32,
+      "end": 22.54
+    },
+    {
+      "word": "bakal",
+      "start": 22.54,
+      "end": 22.92
+    },
+    {
+      "word": "250",
+      "start": 22.92,
+      "end": 23.9
+    },
+    {
+      "word": "payung",
+      "start": 23.9,
+      "end": 24.28
+    },
+    {
+      "word": "raksasa",
+      "start": 24.28,
+      "end": 24.82
+    },
+    {
+      "word": "hari",
+      "start": 24.82,
+      "end": 25.14
+    },
+    {
+      "word": "ini.",
+      "start": 25.14,
+      "end": 25.36
+    },
+    {
+      "word": "Tiap",
+      "start": 26.52,
+      "end": 26.84
+    },
+    {
+      "word": "menara,",
+      "start": 26.84,
+      "end": 27.72
+    },
+    {
+      "word": "menopang",
+      "start": 27.72,
+      "end": 28.28
+    },
+    {
+      "word": "40",
+      "start": 28.28,
+      "end": 29.02
+    },
+    {
+      "word": "ton",
+      "start": 29.02,
+      "end": 29.26
+    },
+    {
+      "word": "baja",
+      "start": 29.26,
+      "end": 29.62
+    },
+    {
+      "word": "dengan",
+      "start": 29.62,
+      "end": 30.18
+    },
+    {
+      "word": "lengan",
+      "start": 30.18,
+      "end": 30.54
+    },
+    {
+      "word": "lipat",
+      "start": 30.54,
+      "end": 30.96
+    },
+    {
+      "word": "Liebherr",
+      "start": 30.96,
+      "end": 31.52
+    },
+    {
+      "word": "dan",
+      "start": 31.52,
+      "end": 32
+    },
+    {
+      "word": "kain",
+      "start": 32,
+      "end": 32.4
+    },
+    {
+      "word": "serat",
+      "start": 32.4,
+      "end": 32.68
+    },
+    {
+      "word": "kaca",
+      "start": 32.68,
+      "end": 33
+    },
+    {
+      "word": "berlapis",
+      "start": 33,
+      "end": 33.6
+    },
+    {
+      "word": "teflon.",
+      "start": 33.6,
+      "end": 34.06
+    },
+    {
+      "word": "Warna",
+      "start": 34.96,
+      "end": 35.24
+    },
+    {
+      "word": "krem",
+      "start": 35.24,
+      "end": 35.46
+    },
+    {
+      "word": "pasir",
+      "start": 35.46,
+      "end": 35.92
+    },
+    {
+      "word": "dipilih",
+      "start": 35.92,
+      "end": 36.74
+    },
+    {
+      "word": "secara",
+      "start": 36.74,
+      "end": 37.06
+    },
+    {
+      "word": "cermat,",
+      "start": 37.06,
+      "end": 38.14
+    },
+    {
+      "word": "memantulkan",
+      "start": 38.14,
+      "end": 38.66
+    },
+    {
+      "word": "terik",
+      "start": 38.66,
+      "end": 39.02
+    },
+    {
+      "word": "tanpa",
+      "start": 39.02,
+      "end": 39.56
+    },
+    {
+      "word": "menyilaukan",
+      "start": 39.56,
+      "end": 40.12
+    },
+    {
+      "word": "mata,",
+      "start": 40.12,
+      "end": 40.96
+    },
+    {
+      "word": "sekaligus",
+      "start": 40.96,
+      "end": 41.32
+    },
+    {
+      "word": "menjaga",
+      "start": 41.32,
+      "end": 41.8
+    },
+    {
+      "word": "teduh",
+      "start": 41.8,
+      "end": 42.18
+    },
+    {
+      "word": "tetap",
+      "start": 42.18,
+      "end": 42.62
+    },
+    {
+      "word": "hangat",
+      "start": 42.62,
+      "end": 42.94
+    },
+    {
+      "word": "dipandang.",
+      "start": 42.94,
+      "end": 43.4
+    },
+    {
+      "word": "Tiangnya",
+      "start": 44.38,
+      "end": 44.96
+    },
+    {
+      "word": "dirancang",
+      "start": 44.96,
+      "end": 45.56
+    },
+    {
+      "word": "berselang",
+      "start": 45.56,
+      "end": 45.98
+    },
+    {
+      "word": "tinggi,",
+      "start": 45.98,
+      "end": 46.9
+    },
+    {
+      "word": "14,4",
+      "start": 46.9,
+      "end": 47.96
+    },
+    {
+      "word": "dan",
+      "start": 47.96,
+      "end": 48.2
+    },
+    {
+      "word": "15,3",
+      "start": 48.2,
+      "end": 49.24
+    },
+    {
+      "word": "meter,",
+      "start": 49.24,
+      "end": 50.3
+    },
+    {
+      "word": "membuat",
+      "start": 50.3,
+      "end": 50.6
+    },
+    {
+      "word": "bentangan",
+      "start": 50.6,
+      "end": 51
+    },
+    {
+      "word": "25",
+      "start": 51,
+      "end": 51.64
+    },
+    {
+      "word": "meternya",
+      "start": 51.64,
+      "end": 52.18
+    },
+    {
+      "word": "saling",
+      "start": 52.18,
+      "end": 52.54
+    },
+    {
+      "word": "bertaut",
+      "start": 52.54,
+      "end": 52.96
+    },
+    {
+      "word": "rapi",
+      "start": 52.96,
+      "end": 53.54
+    },
+    {
+      "word": "tanpa",
+      "start": 53.54,
+      "end": 54.16
+    },
+    {
+      "word": "beradu.",
+      "start": 54.16,
+      "end": 54.62
+    },
+    {
+      "word": "Tiap",
+      "start": 55.36,
+      "end": 55.74
+    },
+    {
+      "word": "pagi,",
+      "start": 55.74,
+      "end": 56.82
+    },
+    {
+      "word": "semuanya",
+      "start": 56.82,
+      "end": 57.26
+    },
+    {
+      "word": "mekar",
+      "start": 57.26,
+      "end": 57.82
+    },
+    {
+      "word": "serempak",
+      "start": 57.82,
+      "end": 58.52
+    },
+    {
+      "word": "dalam",
+      "start": 58.52,
+      "end": 58.86
+    },
+    {
+      "word": "3",
+      "start": 58.86,
+      "end": 59.06
+    },
+    {
+      "word": "menit,",
+      "start": 59.06,
+      "end": 60.2
+    },
+    {
+      "word": "memangkas",
+      "start": 60.2,
+      "end": 60.54
+    },
+    {
+      "word": "suhu",
+      "start": 60.54,
+      "end": 60.84
+    },
+    {
+      "word": "terasa",
+      "start": 60.84,
+      "end": 61.22
+    },
+    {
+      "word": "8",
+      "start": 61.22,
+      "end": 61.72
+    },
+    {
+      "word": "derajat",
+      "start": 61.72,
+      "end": 62.24
+    },
+    {
+      "word": "dengan",
+      "start": 62.24,
+      "end": 62.78
+    },
+    {
+      "word": "hembusan",
+      "start": 62.78,
+      "end": 63.34
+    },
+    {
+      "word": "kabut",
+      "start": 63.34,
+      "end": 63.64
+    },
+    {
+      "word": "air.",
+      "start": 63.64,
+      "end": 64.38
+    },
+    {
+      "word": "Ketika",
+      "start": 64.56,
+      "end": 64.9
+    },
+    {
+      "word": "senja",
+      "start": 64.9,
+      "end": 65.22
+    },
+    {
+      "word": "turun",
+      "start": 65.22,
+      "end": 65.82
+    },
+    {
+      "word": "atau",
+      "start": 65.82,
+      "end": 66.58
+    },
+    {
+      "word": "angin",
+      "start": 66.58,
+      "end": 66.96
+    },
+    {
+      "word": "menguat,",
+      "start": 66.96,
+      "end": 68.4
+    },
+    {
+      "word": "sensor",
+      "start": 68.4,
+      "end": 68.7
+    },
+    {
+      "word": "otomatis",
+      "start": 68.7,
+      "end": 69.42
+    },
+    {
+      "word": "melipatnya",
+      "start": 69.42,
+      "end": 70.16
+    },
+    {
+      "word": "kembali",
+      "start": 70.16,
+      "end": 70.62
+    },
+    {
+      "word": "menjadi",
+      "start": 70.62,
+      "end": 71.42
+    },
+    {
+      "word": "pilar",
+      "start": 71.42,
+      "end": 71.88
+    },
+    {
+      "word": "mozaik",
+      "start": 71.88,
+      "end": 72.4
+    },
+    {
+      "word": "di",
+      "start": 72.4,
+      "end": 72.84
+    },
+    {
+      "word": "hadapan",
+      "start": 72.84,
+      "end": 73.26
+    },
+    {
+      "word": "kubah",
+      "start": 73.26,
+      "end": 73.6
+    },
+    {
+      "word": "hijau.",
+      "start": 73.6,
+      "end": 74.1
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 6.8199997,
+      "text": " Di Madinah, matahari siang memanggang marmer pelataran hingga di atas 45 derajat.",
+      "tokens": [
+        50365,
+        8789,
+        5326,
+        259,
+        545,
+        11,
+        3803,
+        545,
+        3504,
+        1511,
+        656,
+        39290,
+        19619,
+        1849,
+        936,
+        6178,
+        12051,
+        282,
+        24895,
+        3680,
+        1026,
+        412,
+        296,
+        6905,
+        1163,
+        1805,
+        267,
+        13,
+        50706
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.068424165,
+      "compression_ratio": 1.4416244,
+      "no_speech_prob": 0.007865906
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 7.94,
+      "end": 15.38,
+      "text": " Saat ratusan ribu jemaah memenuhi halaman luar, hamparan batu putih itu memantulkan panas tanpa ampun.",
+      "tokens": [
+        50762,
+        6299,
+        267,
+        5937,
+        39634,
+        9162,
+        84,
+        361,
+        5619,
+        545,
+        1334,
+        268,
+        3232,
+        72,
+        7523,
+        6147,
+        10438,
+        289,
+        11,
+        7852,
+        2181,
+        282,
+        7362,
+        84,
+        829,
+        4247,
+        9032,
+        1334,
+        394,
+        425,
+        5225,
+        2462,
+        296,
+        7603,
+        4306,
+        18648,
+        409,
+        13,
+        51134
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.068424165,
+      "compression_ratio": 1.4416244,
+      "no_speech_prob": 0.007865906
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 16.64,
+      "end": 25.359999,
+      "text": " Awal 90-an, arsitek Bodo Rasch menguji 12 payung mekanis, cikal bakal 250 payung raksasa hari ini.",
+      "tokens": [
+        51197,
+        6381,
+        304,
+        4289,
+        12,
+        282,
+        11,
+        594,
+        30417,
+        74,
+        363,
+        17423,
+        497,
+        296,
+        339,
+        15330,
+        84,
+        4013,
+        2272,
+        1689,
+        1063,
+        385,
+        5225,
+        271,
+        11,
+        269,
+        41216,
+        5657,
+        304,
+        11650,
+        1689,
+        1063,
+        367,
+        5461,
+        9994,
+        33264,
+        7408,
+        13,
+        51633
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.068424165,
+      "compression_ratio": 1.4416244,
+      "no_speech_prob": 0.007865906
+    },
+    {
+      "id": 3,
+      "seek": 2536,
+      "start": 25.359999,
+      "end": 34,
+      "text": " Tiap menara, menopang 40 ton baja dengan lengan lipat Liebherr dan kain serat kaca berlapis teflon.",
+      "tokens": [
+        50365,
+        20456,
+        569,
+        1706,
+        2419,
+        11,
+        1706,
+        404,
+        656,
+        3356,
+        2952,
+        49427,
+        13877,
+        40116,
+        1275,
+        8280,
+        267,
+        11197,
+        65,
+        511,
+        81,
+        3277,
+        350,
+        491,
+        816,
+        267,
+        350,
+        6628,
+        5948,
+        75,
+        569,
+        271,
+        535,
+        3423,
+        266,
+        13,
+        50797
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07347836,
+      "compression_ratio": 1.537118,
+      "no_speech_prob": 0.0027618408
+    },
+    {
+      "id": 4,
+      "seek": 2536,
+      "start": 34.899998,
+      "end": 43.399998,
+      "text": " Warna krem pasir dipilih secara cermat, memantulkan terik tanpa menyilaukan mata, sekaligus menjaga teduh tetap hangat dipandang.",
+      "tokens": [
+        50842,
+        3630,
+        629,
+        350,
+        2579,
+        1736,
+        347,
+        10460,
+        2312,
+        71,
+        907,
+        2419,
+        269,
+        966,
+        267,
+        11,
+        1334,
+        394,
+        425,
+        5225,
+        1796,
+        1035,
+        7603,
+        4306,
+        46975,
+        388,
+        1459,
+        5225,
+        46106,
+        11,
+        17215,
+        304,
+        328,
+        301,
+        1706,
+        73,
+        9286,
+        22337,
+        3232,
+        23319,
+        569,
+        3967,
+        267,
+        10460,
+        474,
+        656,
+        13,
+        51267
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07347836,
+      "compression_ratio": 1.537118,
+      "no_speech_prob": 0.0027618408
+    },
+    {
+      "id": 5,
+      "seek": 2536,
+      "start": 44,
+      "end": 54.62,
+      "text": " Tiangnya dirancang berselang tinggi, 14,4 dan 15,3 meter, membuat bentangan 25 meternya saling bertaut rapi tanpa beradu.",
+      "tokens": [
+        51297,
+        20456,
+        656,
+        7457,
+        4746,
+        4463,
+        656,
+        32147,
+        338,
+        656,
+        17922,
+        7834,
+        11,
+        3499,
+        11,
+        19,
+        3277,
+        2119,
+        11,
+        18,
+        9255,
+        11,
+        1334,
+        45143,
+        14075,
+        17017,
+        3552,
+        1131,
+        1248,
+        3016,
+        1845,
+        278,
+        50098,
+        1375,
+        5099,
+        72,
+        7603,
+        4306,
+        5948,
+        345,
+        84,
+        13,
+        51828
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07347836,
+      "compression_ratio": 1.537118,
+      "no_speech_prob": 0.0027618408
+    },
+    {
+      "id": 6,
+      "seek": 5536,
+      "start": 55.36,
+      "end": 63.94,
+      "text": " Tiap pagi, semuanya mekar serempak dalam 3 menit, memangkas suhu terasa 8 derajat dengan hembusan kabut air.",
+      "tokens": [
+        50365,
+        20456,
+        569,
+        11812,
+        72,
+        11,
+        4361,
+        84,
+        8791,
+        385,
+        12303,
+        262,
+        323,
+        2455,
+        514,
+        23063,
+        805,
+        1706,
+        270,
+        11,
+        39290,
+        32876,
+        459,
+        12086,
+        1796,
+        9994,
+        1649,
+        1163,
+        1805,
+        267,
+        13877,
+        415,
+        2504,
+        39634,
+        27835,
+        325,
+        1988,
+        13,
+        50794
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.071914546,
+      "compression_ratio": 1.425,
+      "no_speech_prob": 0.0026130676
+    },
+    {
+      "id": 7,
+      "seek": 5536,
+      "start": 64.5,
+      "end": 74.1,
+      "text": " Ketika senja turun atau angin menguat, sensor otomatis melipatnya kembali menjadi pilar mozaik di hadapan kubah hijau.",
+      "tokens": [
+        50822,
+        591,
+        302,
+        5439,
+        3151,
+        2938,
+        3243,
+        409,
+        22823,
+        364,
+        1494,
+        15330,
+        84,
+        267,
+        11,
+        10200,
+        4337,
+        34295,
+        271,
+        4795,
+        647,
+        267,
+        7457,
+        803,
+        2504,
+        5103,
+        39964,
+        280,
+        2202,
+        705,
+        2394,
+        1035,
+        1026,
+        632,
+        3140,
+        350,
+        836,
+        545,
+        10625,
+        1459,
+        13,
+        51302
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.071914546,
+      "compression_ratio": 1.425,
+      "no_speech_prob": 0.0026130676
+    }
+  ]
+}

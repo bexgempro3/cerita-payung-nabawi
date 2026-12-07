@@ -1,0 +1,151 @@
+name: Cinecode Parallel Render
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps & Playwright Chromium
+        run: |
+          npm install
+          npx playwright-core install chromium-headless-shell
+          python3 -m pip install --quiet numpy scipy soundfile
+
+      - name: Fetch CC0 SFX & build event-synced audio mix
+        run: |
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/112/112296_1330135-hq.mp3" --trim 0:18 --out assets/sfx/desert_wind.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/444/444900_8541784-hq.mp3" --trim 0:18 --out assets/sfx/crowd_murmur.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/442/442259_9126624-hq.mp3" --trim 0:3.5 --out assets/sfx/hydraulic.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/211/211096_1038806-hq.mp3" --trim 0:4.5 --out assets/sfx/steam_hiss.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/389/389170_7268131-hq.mp3" --out assets/sfx/fabric_flap.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/435/435829_8913961-hq.mp3" --trim 0:3 --out assets/sfx/fabric_swish.wav
+          node scripts/events.mjs . --angle swiftshader --out audio/events.json
+          python3 audio/mix.py
+
+      - name: Plan 16 parallel frame chunks
+        id: plan
+        run: |
+          node -e '
+            const fs = require("fs");
+            const ev = JSON.parse(fs.readFileSync("audio/events.json", "utf8"));
+            const fps = 24;
+            const total = Math.ceil(ev.dur * fps);
+            const chunks = 16;
+            const per = Math.ceil(total / chunks);
+            const arr = [];
+            for (let i = 0; i < chunks; i++) {
+              const s = i * per;
+              const e = Math.min(total, s + per);
+              if (s < e) arr.push({ id: String(i).padStart(2, "0"), start: s, end: e });
+            }
+            console.log("Total frames:", total, "Chunks:", arr.length);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "matrix=" + JSON.stringify(arr) + "\n");
+          '
+
+      - name: Upload film bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-bundle
+          retention-days: 1
+          path: |
+            index.html
+            package.json
+            src/
+            assets/
+            audio/subtitles.vtt
+            audio/mix.wav
+            audio/events.json
+            scripts/
+
+  render:
+    needs: bundle
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        chunk: ${{ fromJson(needs.bundle.outputs.matrix) }}
+    steps:
+      - name: Download film bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: film-bundle
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright & Three
+        run: |
+          npm install
+          npx playwright-core install chromium-headless-shell
+
+      - name: Render chunk ${{ matrix.chunk.id }}
+        run: |
+          node scripts/render-chunk.mjs . \
+            --start-frame ${{ matrix.chunk.start }} \
+            --end-frame ${{ matrix.chunk.end }} \
+            --fps 24 --size 1280x720 --angle swiftshader \
+            --crf 23 --preset fast \
+            --out out/chunks/chunk_${{ matrix.chunk.id }}.mp4
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.id }}
+          retention-days: 1
+          path: out/chunks/chunk_${{ matrix.chunk.id }}.mp4
+
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: film-bundle
+
+      - name: Download all rendered chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: out/chunks
+          merge-multiple: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Concatenate chunks & mux two-pass loudnorm audio
+        run: |
+          node scripts/mux-final.mjs out/chunks audio/mix.wav out/film.mp4
+
+      - name: Verify final MP4 streams, black frames, and EBU R128 loudness
+        run: |
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels \
+            -of json out/film.mp4
+          ffmpeg -i out/film.mp4 -vf "blackdetect=d=0.5:pix_th=0.05" \
+            -af "volumedetect,ebur128=framelog=quiet" -f null - 2>&1 \
+            | grep -E "black_start|max_volume|mean_volume|I:|Peak:" || true
+
+      - name: Upload final film
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-film
+          retention-days: 1
+          path: out/film.mp4
