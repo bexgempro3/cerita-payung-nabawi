@@ -19,8 +19,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install deps & Playwright Chromium
+      - name: Install deps, FFmpeg & Playwright Chromium
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install
           npx playwright-core install chromium-headless-shell
           python3 -m pip install --quiet numpy scipy soundfile
@@ -89,8 +90,9 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install Playwright & Three
+      - name: Install Playwright, Three & FFmpeg
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install
           npx playwright-core install chromium-headless-shell
 
@@ -129,6 +131,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Concatenate chunks & mux two-pass loudnorm audio
         run: |
