@@ -172,9 +172,10 @@ async function init() {
       camera.lookAt(0, 11.5, 0);
       camera.fov = 38;
       camera.updateProjectionMatrix();
-      hero.update({ openFrac: 0.72, cutaway: 0.65, breezeTime: t, backlit: 0.2 });
+      st.fadeAlpha = 0;
+      hero.update({ openFrac: 0.72, cutaway: 0.85, breezeTime: t, backlit: 0.2 });
       neighbor.update({ openFrac: 0.85, cutaway: 0, breezeTime: t, backlit: 0.2 });
-      field.updateField({ openFn: () => 0.2, breezeTime: t, backlit: 0.12 });
+      field.updateField({ openFn: () => 0.0, breezeTime: t, backlit: 0.12 });
     } else {
       camera.position.set(st.camPos[0], st.camPos[1], st.camPos[2]);
       camera.lookAt(st.camTarget[0], st.camTarget[1], st.camTarget[2]);

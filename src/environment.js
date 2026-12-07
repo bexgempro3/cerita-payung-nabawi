@@ -114,8 +114,13 @@ function createGreenDome(sandstoneMat, emeraldMat, brassMat, lanternMat) {
   drum2.position.y = 21.6;
   g.add(drum2);
 
+  // Decorative brass collar band at base of Green Dome
+  const domeCollar = new THREE.Mesh(new THREE.CylinderGeometry(9.28, 9.38, 0.55, 24), brassMat);
+  domeCollar.position.y = 23.6;
+  g.add(domeCollar);
+
   // Glowing arched clerestory ring on upper drum
-  const windowBand = new THREE.Mesh(new THREE.CylinderGeometry(9.32, 9.32, 1.4, 16), lanternMat);
+  const windowBand = new THREE.Mesh(new THREE.CylinderGeometry(9.32, 9.32, 1.3, 16), lanternMat);
   windowBand.position.y = 21.8;
   g.add(windowBand);
 
@@ -213,6 +218,32 @@ export function createEnvironment(maps) {
   const emeraldFrieze = new THREE.Mesh(new THREE.BoxGeometry(bayCount * bayW, 0.55, 2.28), emeraldMat);
   emeraldFrieze.position.set(0, 12.4, DIMS.colonnadeZ + 0.72);
   mosqueGroup.add(emeraldFrieze);
+
+  // Brass cornice accent strip + rooftop Islamic merlon crenelations
+  const brassTrim = new THREE.Mesh(new THREE.BoxGeometry(bayCount * bayW, 0.22, 2.34), brassMat);
+  brassTrim.position.set(0, 14.1, DIMS.colonnadeZ + 0.72);
+  mosqueGroup.add(brassTrim);
+
+  const merlonCount = bayCount * 4;
+  const merlonInst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.95, 1.05, 0.75), sandstoneMat, merlonCount);
+  const mDummy = new THREE.Object3D();
+  for (let i = 0; i < merlonCount; i++) {
+    const mx = (i - (merlonCount - 1) / 2) * (bayW / 4);
+    mDummy.position.set(mx, 14.7, DIMS.colonnadeZ + 1.1);
+    mDummy.updateMatrix();
+    merlonInst.setMatrixAt(i, mDummy.matrix);
+  }
+  mosqueGroup.add(merlonInst);
+
+  // Recessed warm arcade lanterns hanging inside colonnade arches (glow gently at dusk)
+  const archLanterns = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.28, 0.22, 0.72, 8), lanternMat, bayCount);
+  for (let i = 0; i < bayCount; i++) {
+    const lx = (i - (bayCount - 1) / 2) * bayW;
+    mDummy.position.set(lx, 7.6, DIMS.colonnadeZ - 1.5);
+    mDummy.updateMatrix();
+    archLanterns.setMatrixAt(i, mDummy.matrix);
+  }
+  mosqueGroup.add(archLanterns);
 
   // Recessed dark warm corridor wall behind arches (-4m behind facade)
   const corridorBack = new THREE.Mesh(

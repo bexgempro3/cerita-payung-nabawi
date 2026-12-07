@@ -38,10 +38,10 @@ export function createMarbleMaps() {
   const step = S / tiles;
   for (let gy = 0; gy < tiles; gy++) {
     for (let gx = 0; gx < tiles; gx++) {
-      const shade = Math.floor(238 + (rng() - 0.5) * 10);
-      aCtx.fillStyle = `rgb(${shade}, ${shade - 4}, ${shade - 12})`;
+      const shade = Math.floor(228 + (rng() - 0.5) * 14);
+      aCtx.fillStyle = `rgb(${shade}, ${shade - 6}, ${shade - 15})`;
       aCtx.fillRect(gx * step + 2, gy * step + 2, step - 4, step - 4);
-      const rVal = Math.floor(58 + rng() * 24);
+      const rVal = Math.floor(54 + rng() * 26);
       rCtx.fillStyle = `rgb(${rVal},${rVal},${rVal})`;
       rCtx.fillRect(gx * step + 2, gy * step + 2, step - 4, step - 4);
     }
@@ -66,8 +66,8 @@ export function createMarbleMaps() {
   }
 
   // Tile grout seams + fine brass 8-point star inlays at intersections
-  aCtx.strokeStyle = "#C9C0B0";
-  aCtx.lineWidth = 3;
+  aCtx.strokeStyle = "#ADA18E";
+  aCtx.lineWidth = 4;
   rCtx.strokeStyle = "#C8C8C8";
   rCtx.lineWidth = 4;
   bCtx.strokeStyle = "#484848";

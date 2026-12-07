@@ -58,13 +58,13 @@ export function getShotState(t) {
     camTarget = lerpVec3([-4.0, 5.5, -12], [0, 10.5, -8.0], u);
     fov = lerp(39, 36, u);
   } else if (time < 34.8) {
-    // S4: 76mm mechanical cutaway orbit on Hero mid-mast
+    // S4: Wider & slightly elevated 52mm cutaway orbit showing full piston + folding arms without top cropping
     const u = smootherstep(26.2, 34.8, time);
-    const ang = lerp(0.88, 0.32, u);
-    const rad = lerp(14.5, 12.2, u);
-    camPos = [Math.sin(ang) * rad, lerp(13.8, 11.4, u), Math.cos(ang) * rad];
-    camTarget = [0, lerp(12.2, 11.8, u), 0];
-    fov = 26;
+    const ang = lerp(0.84, 0.28, u);
+    const rad = lerp(18.8, 16.5, u);
+    camPos = [Math.sin(ang) * rad, lerp(14.8, 12.6, u), Math.cos(ang) * rad];
+    camTarget = [0, lerp(13.0, 12.6, u), 0];
+    fov = 33;
   } else if (time < 44.1) {
     // S5: Low upward angle beneath translucent sand-toned PTFE canopy
     const u = smootherstep(34.8, 44.1, time);
@@ -78,16 +78,16 @@ export function getShotState(t) {
     camTarget = [12.25, 14.85, 0];
     fov = lerp(35, 32, u);
   } else if (time < 64.7) {
-    // S7: SIGNATURE SHOT — Crane rise from human crowd level across blooming plaza
+    // S7: SIGNATURE SHOT — Crane rise under & out past blooming vaults so crowds, mist plumes, shaded marble & canopy wave ALL read together!
     const u = smootherstep(55.2, 64.7, time);
-    camPos = lerpVec3([-8.5, 2.2, 13.8], [-20.0, 22.6, 36.5], u);
-    camTarget = lerpVec3([2.0, 8.5, -14.0], [0, 11.0, -10.0], u);
+    camPos = lerpVec3([-8.5, 2.2, 13.8], [-21.0, 11.6, 38.5], u);
+    camTarget = lerpVec3([2.0, 8.5, -14.0], [-2.0, 9.6, -18.0], u);
     fov = lerp(49, 44, u);
   } else {
     // S8: Serene pull-back framing closed mosaic pillars + Green Dome against twilight
     const u = smootherstep(64.7, 77.5, time);
-    camPos = lerpVec3([-20.0, 22.6, 36.5], [14.5, 11.8, 41.0], u);
-    camTarget = lerpVec3([0, 11.0, -10.0], [-10.0, 14.5, -45.0], u);
+    camPos = lerpVec3([-21.0, 11.6, 38.5], [14.5, 11.8, 41.0], u);
+    camTarget = lerpVec3([-2.0, 9.6, -18.0], [-10.0, 14.5, -45.0], u);
     fov = lerp(44, 38, u);
   }
 
@@ -107,14 +107,14 @@ export function getShotState(t) {
     neighborOpen = pOpen;
     pilot12Glow = Math.sin(smoothstep(18.6, 22.4, time) * Math.PI);
   } else if (time < 34.8) {
-    // S4: Hero mast cutaway & hydraulic arm actuation (0.06 -> 0.68)
+    // S4: Hero mast cutaway & hydraulic arm actuation (0.06 -> 0.68) while neighbors stay cleanly closed
     cutaway = smoothstep(26.8, 28.4, time) * (1.0 - smoothstep(33.8, 34.8, time));
     heroOpen = lerp(0.06, 0.68, smootherstep(28.8, 33.8, time));
-    neighborOpen = 0.08;
+    neighborOpen = 0.0;
   } else if (time < 44.1) {
     // S5: Underside PTFE inspection (0.68 -> 0.92)
     heroOpen = lerp(0.68, 0.92, smootherstep(35.0, 41.0, time));
-    neighborOpen = 0.25;
+    neighborOpen = 0.18;
   } else if (time < 55.2) {
     // S6: Hero (14.4m) & Neighbor (15.3m) open fully to demonstrate 0.9m clear overlap
     heroOpen = lerp(0.45, 1.0, smootherstep(45.5, 51.5, time));
@@ -138,11 +138,11 @@ export function getShotState(t) {
       return smoothstep(22.4 + (ring - 2) * 0.35, 25.0 + (ring - 2) * 0.35, time) * 0.45;
     }
     if (time < 44.1) {
-      return ring <= 1 ? 0.12 : 0.08;
+      return 0.0;
     }
     if (time < 55.2) {
-      // Keep foreground row clear in S6 so Hero & Neighbor silhouette cleanly
-      return 0.05;
+      // Keep foreground row closed in S6 so Hero & Neighbor silhouette cleanly
+      return 0.0;
     }
     if (time < 64.7) {
       // Staggered synchronized morning bloom wave!
@@ -167,10 +167,10 @@ export function getShotState(t) {
   const ptfeBacklit = lerp(0.08, 0.24, smoothstep(35.0, 42.0, time)) * (1.0 - nightMix * 0.75);
   const mistIntensity = smoothstep(59.6, 61.2, time) * (1.0 - smoothstep(64.5, 67.0, time));
   const lanternGlow = smoothstep(69.2, 73.5, time);
-  const crowdDensity = smoothstep(4.5, 12.5, time);
+  const crowdDensity = lerp(0.30, 1.0, smoothstep(2.0, 12.5, time));
   const crowdShade = smoothstep(56.8, 63.5, time);
   const fadeOut = smoothstep(76.0, 77.5, time);
-  const fadeIn = 1.0 - smoothstep(0.0, 0.9, time);
+  const fadeIn = (1.0 - smoothstep(0.0, 0.75, time)) * 0.65;
 
   return {
     time,

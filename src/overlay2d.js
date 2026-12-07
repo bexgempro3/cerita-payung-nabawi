@@ -198,15 +198,15 @@ export function createOverlay2D(canvas, vttCues) {
     // S4: Cutaway Mechanical Callouts (40 Ton + Liebherr Hydraulic + PTFE)
     if (t >= 27.6 && t <= 34.4) {
       const a = smoothstep(27.6, 28.4, t) * (1 - smoothstep(33.6, 34.4, t));
-      pTmp.set(0.3, 10.6, 0.3);
+      pTmp.set(0.15, 9.8, 0.15);
       drawCallout(ctx, projectPoint(pTmp, camera), "40 TON BAJA", "AKTUATOR HIDROLIK LIEBHERR", a, {
         offsetX: 90,
         offsetY: 36,
       });
-      pTmp.set(-1.6, 15.2, 1.5);
+      pTmp.set(-1.6, 15.8, 1.5);
       drawCallout(ctx, projectPoint(pTmp, camera), "SERAT KACA PTFE", "MEMBRAN TEFLON TAHAN PANAS", a * smoothstep(29.8, 30.8, t), {
         offsetX: -125,
-        offsetY: -42,
+        offsetY: -36,
       });
     }
 
@@ -240,7 +240,7 @@ export function createOverlay2D(canvas, vttCues) {
       const a = smoothstep(58.6, 59.5, t) * (1 - smoothstep(63.6, 64.4, t));
       const coolU = smoothstep(59.6, 63.0, t);
       const deg = Math.round(lerp(45, 37, coolU));
-      pTmp.set(0, 6.2, 0);
+      pTmp.set(0, 5.65, 0);
       drawCallout(ctx, projectPoint(pTmp, camera), `SUHU ${deg}°C  (-8°C)`, "MEKAR 3 MENIT · KABUT PENYEJUK", a, {
         offsetX: 95,
         offsetY: -45,

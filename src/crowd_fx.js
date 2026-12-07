@@ -177,8 +177,8 @@ export function createAtmosphereParticles(particleTex) {
   mistGeo.setAttribute("position", new THREE.BufferAttribute(mistPos, 3));
   const mistMat = new THREE.PointsMaterial({
     map: particleTex,
-    color: "#E4F4FA",
-    size: 1.45,
+    color: "#E8F7FC",
+    size: 1.95,
     transparent: true,
     opacity: 0.0,
     depthWrite: false,
@@ -200,7 +200,7 @@ export function createAtmosphereParticles(particleTex) {
 
     const mInt = clamp(mistIntensity, 0, 1);
     mistPoints.visible = mInt > 0.01;
-    mistMat.opacity = mInt * 0.36;
+    mistMat.opacity = mInt * 0.48;
     if (mistPoints.visible) {
       const mAttr = mistGeo.getAttribute("position");
       for (let i = 0; i < MIST_N; i++) {

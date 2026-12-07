@@ -48,9 +48,9 @@ function createCanopyGeometry() {
 
 function armTipPosition(sectorIndex, openFrac, rimY) {
   const { angle, isCorner, openRadius } = getArmDirection(sectorIndex);
-  const foldedR = isCorner ? 0.62 : 0.56;
-  // Folded tip reaches 21.7m; open tip spreads smoothly to rimY (14.4m or 15.3m)
-  const foldedY = DIMS.closedHeight;
+  const foldedR = isCorner ? 0.56 : 0.50;
+  // Folded arm tips tuck cleanly INSIDE the upper canopy collar (y=20.8m) below finial (21.7m)
+  const foldedY = DIMS.closedHeight - 0.9;
   const openTipY = isCorner ? rimY + 0.12 : rimY - 0.34;
   // Non-linear kinetic curve: arms swing outward while articulated upper elbow extends
   const spread = Math.sin(openFrac * Math.PI * 0.5);
@@ -73,11 +73,11 @@ function updateCanopyVertices(geom, openFrac, rimY, breezeTime, breezeAmp) {
   const cols = SECTORS * SUB_ARC + 1;
   const rows = RINGS + 1;
 
-  // Central crown rises slightly when folded, settles to vault peak (~rimY + 2.35m) when open
-  const crownY = lerp(DIMS.closedHeight - 1.2, rimY + 2.35, openFrac);
-  const crownR = lerp(0.48, 0.85, openFrac);
+  // Central crown wraps cleanly down into closed bud (y=21.1m) or settles to vault peak when open
+  const crownY = lerp(DIMS.closedHeight - 0.55, rimY + 2.35, openFrac);
+  const crownR = lerp(0.32, 0.85, openFrac);
 
-  // Precompute the 8 arm tip coords
+  // Precompute the 8 arm tip coords + outer fabric wrap radius
   const tips = [];
   for (let s = 0; s < SECTORS; s++) {
     tips.push(armTipPosition(s, openFrac, rimY));
@@ -92,29 +92,32 @@ function updateCanopyVertices(geom, openFrac, rimY, breezeTime, breezeAmp) {
       const tipB = tips[(s + 1) % SECTORS];
 
       // Straight square perimeter interpolation between adjacent arm tips!
-      const outerX = lerp(tipA.x, tipB.x, localFrac);
-      const outerZ = lerp(tipA.z, tipB.z, localFrac);
-      // Catenary edge scallop sag between two adjacent arm tips
+      // When closed (openFrac -> 0), fabric wraps cleanly OUTSIDE folded steel arms (r ~ 0.72m down to y=14.6m)
+      const wrapExpand = (1.0 - openFrac) * 0.24;
+      const outerX = lerp(tipA.x, tipB.x, localFrac) * (1 + wrapExpand);
+      const outerZ = lerp(tipA.z, tipB.z, localFrac) * (1 + wrapExpand);
+      // Catenary edge scallop sag between two adjacent arm tips; drops cleanly down to mosaic collar (14.4m) when folded
       const edgeArch = Math.sin(localFrac * Math.PI);
-      const outerY = lerp(tipA.y, tipB.y, localFrac) - edgeArch * lerp(0.15, 0.42, openFrac);
+      const tipDrop = (1.0 - openFrac) * 6.5;
+      const outerY = lerp(tipA.y, tipB.y, localFrac) - tipDrop - edgeArch * lerp(0.08, 0.42, openFrac);
 
       const ang = lerp(tipA.angle, tipA.angle + Math.PI / 4, localFrac);
       const innerX = Math.cos(ang) * crownR;
       const innerZ = Math.sin(ang) * crownR;
 
-      // Radial catenary sag (dips gently near u=0.55 when open, pleats vertically when closed)
-      const radCurve = Math.pow(u, lerp(1.05, 0.94, openFrac));
+      // Radial catenary sag (taut inverted chalice when open, sleek tapered vertical bud when closed)
+      const radCurve = Math.pow(u, lerp(0.82, 0.94, openFrac));
       let x = lerp(innerX, outerX, radCurve);
       let z = lerp(innerZ, outerZ, radCurve);
 
-      // Chalice/tulip vault profile: dips slightly below straight chord for taut tensile beauty
-      const chaliceDip = Math.sin(u * Math.PI) * lerp(0.25, 1.38, openFrac);
-      // Soft inward pleat fold when closed
-      const pleat = Math.sin(localFrac * Math.PI) * (1.0 - openFrac) * u * 0.45;
+      // Chalice/tulip vault profile: dips gently when open, hugs mast smoothly outward when closed
+      const chaliceDip = Math.sin(u * Math.PI) * lerp(-0.18, 1.38, openFrac);
+      // Crisp vertical pleat ribs when folded (stays OUTSIDE arm radius >= 0.62m so steel never pokes out!)
+      const pleat = Math.sin(localFrac * Math.PI) * (1.0 - openFrac) * u * 0.16;
       const radialDirX = Math.cos(ang);
       const radialDirZ = Math.sin(ang);
-      x -= radialDirX * pleat;
-      z -= radialDirZ * pleat;
+      x += radialDirX * pleat;
+      z += radialDirZ * pleat;
 
       // Subtle living desert breeze flutter when open
       const flutter =
@@ -123,9 +126,11 @@ function updateCanopyVertices(geom, openFrac, rimY, breezeTime, breezeAmp) {
         u *
         edgeArch *
         Math.sin(breezeTime * 2.4 + s * 1.1 + u * 3.0) *
-        0.12;
+        0.10;
 
-      const y = lerp(crownY, outerY, Math.pow(u, 1.15)) - chaliceDip + flutter;
+      // Lift canopy slightly above steel arms (+0.18m along mid-span) so steel arms never poke through top cloth!
+      const clothClearance = Math.sin(u * Math.PI) * openFrac * 0.22;
+      const y = lerp(crownY, outerY, Math.pow(u, 1.10)) - chaliceDip + clothClearance + flutter;
 
       const idx = r * cols + c;
       posAttr.setXYZ(idx, x, y, z);
@@ -256,15 +261,15 @@ export function createDetailedUmbrella(mats, { rimY = DIMS.openRimLow, cutawayCa
   // 4. Cutaway Octagonal Mosaic Casing Panels (y = 6.2 .. 15.2m)
   const casingPanels = [];
   if (cutawayCapable) {
-    const panelMat = mats.mosaic.clone();
-    panelMat.transparent = true;
-    const panelGeo = new RoundedBoxGeometry(0.52, 8.8, 0.14, 2, 0.03);
+    const panelGeo = new RoundedBoxGeometry(0.54, 8.8, 0.14, 2, 0.03);
     for (let i = 0; i < 8; i++) {
       const ang = (i * Math.PI) / 4 + Math.PI / 8;
-      const p = new THREE.Mesh(panelGeo, panelMat);
+      const p = new THREE.Mesh(panelGeo, mats.mosaic);
       p.castShadow = true;
       p.receiveShadow = true;
       p.userData.ang = ang;
+      // Front-facing quadrants hinge/slide cleanly aside during cutaway so no ghost streaks appear
+      p.userData.isFrontDoor = Math.cos(ang - 0.5) > 0.15;
       p.position.set(Math.cos(ang) * 0.62, 10.6, Math.sin(ang) * 0.62);
       p.rotation.y = -ang + Math.PI / 2;
       group.add(p);
@@ -314,23 +319,28 @@ export function createDetailedUmbrella(mats, { rimY = DIMS.openRimLow, cutawayCa
     actuatorCollar.position.y = collarY;
     pistonRod.position.y = collarY - 1.2;
 
-    const crownY = lerp(DIMS.closedHeight - 1.2, rimY + 2.35, o);
-    upperCrown.position.y = crownY + 0.9;
+    const crownY = lerp(DIMS.closedHeight - 0.55, rimY + 2.35, o);
+    upperCrown.position.y = crownY + 0.55;
 
-    // Cutaway casing doors slide radially outward and dissolve smoothly
+    // Front cutaway mosaic inspection doors slide smoothly down & open aside (solid opaque, zero ghostly streaks!)
     if (cutawayCapable && casingPanels.length) {
-      const panelAlpha = clamp(1.0 - cut * 0.92, 0.08, 1.0);
-      casingPanels[0].material.opacity = panelAlpha;
       for (let i = 0; i < casingPanels.length; i++) {
         const p = casingPanels[i];
-        const rad = 0.62 + cut * 1.15;
-        p.position.set(Math.cos(p.userData.ang) * rad, 10.6 - cut * 0.4, Math.sin(p.userData.ang) * rad);
-        p.visible = cut < 0.98;
+        if (p.userData.isFrontDoor) {
+          const slide = cut * 4.4;
+          p.position.set(Math.cos(p.userData.ang) * (0.62 + cut * 0.35), 10.6 - slide, Math.sin(p.userData.ang) * (0.62 + cut * 0.35));
+          p.scale.set(1, Math.max(0.05, 1.0 - cut * 0.55), 1);
+          p.visible = cut < 0.96;
+        } else {
+          p.position.set(Math.cos(p.userData.ang) * 0.62, 10.6, Math.sin(p.userData.ang) * 0.62);
+          p.scale.set(1, 1, 1);
+          p.visible = true;
+        }
       }
     }
 
-    // Update 8 articulated folding arms + elbow joints + toggle struts
-    const shoulderY = rimY - 0.75;
+    // Update 8 articulated folding arms + elbow joints + toggle struts (tucked strictly UNDERNEATH PTFE sheet!)
+    const shoulderY = rimY - 0.85;
     for (let s = 0; s < SECTORS; s++) {
       const part = armParts[s];
       const tip = armTipPosition(s, o, rimY);
@@ -338,11 +348,10 @@ export function createDetailedUmbrella(mats, { rimY = DIMS.openRimLow, cutawayCa
       const sinA = Math.sin(part.angle);
 
       const shoulder = new THREE.Vector3(cosA * 0.48, shoulderY, sinA * 0.48);
-      // Elbow unfolds outward as openFrac rises
-      const elbowR = lerp(0.68, tip.r * 0.56, Math.sin(o * Math.PI * 0.5));
-      const elbowY = lerp(shoulderY + 4.4, lerp(shoulderY, tip.y, 0.45) - 0.45, o);
+      const elbowR = lerp(0.56, tip.r * 0.56, Math.sin(o * Math.PI * 0.5));
+      const elbowY = lerp(shoulderY + 3.4, lerp(shoulderY, tip.y, 0.44) - 0.68, o);
       const elbow = new THREE.Vector3(cosA * elbowR, elbowY, sinA * elbowR);
-      const tipV = new THREE.Vector3(tip.x, tip.y, tip.z);
+      const tipV = new THREE.Vector3(tip.x, tip.y - o * 0.24, tip.z);
       const collarAttach = new THREE.Vector3(cosA * 0.46, collarY, sinA * 0.46);
 
       orientSegment(part.primary, shoulder, elbow, 1.0);
@@ -481,14 +490,14 @@ export function createPlazaUmbrellaField(mats, { skipCoords = [] } = {}) {
         dummy.updateMatrix();
         rg.canopyInst.setMatrixAt(idx, dummy.matrix);
 
-        // Update 8 radial arms for this instance
-        const shoulderY = DIMS.openRimLow - 0.75 + yOff;
+        // Update 8 radial arms tucked underneath canopy surface
+        const shoulderY = DIMS.openRimLow - 0.95 + yOff;
         for (let s = 0; s < SECTORS; s++) {
           const tip = armTipPosition(s, o, DIMS.openRimLow);
           const cosA = Math.cos(tip.angle);
           const sinA = Math.sin(tip.angle);
           const pA = new THREE.Vector3(it.x + cosA * 0.45, shoulderY, it.z + sinA * 0.45);
-          const pB = new THREE.Vector3(it.x + tip.x, tip.y + yOff, it.z + tip.z);
+          const pB = new THREE.Vector3(it.x + tip.x, tip.y - o * 0.24 + yOff, it.z + tip.z);
           const dx = pB.x - pA.x;
           const dy = pB.y - pA.y;
           const dz = pB.z - pA.z;
