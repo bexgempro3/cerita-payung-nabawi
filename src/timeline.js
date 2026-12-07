@@ -72,11 +72,11 @@ export function getShotState(t) {
     camTarget = lerpVec3([0, 14.8, -1.2], [0.5, 14.2, -1.8], u);
     fov = 31;
   } else if (time < 55.2) {
-    // S6: Clear unobstructed side-elevation framing Hero (14.4m) vs Neighbor (15.3m)
+    // S6: Unobstructed side-elevation framing BOTH Hero (14.4m) & Neighbor (15.3m) + overlapping seam + Green Dome
     const u = smootherstep(44.1, 55.2, time);
-    camPos = lerpVec3([12.25, 14.2, 22.2], [12.25, 14.8, 19.6], u);
-    camTarget = [12.25, 14.85, 0];
-    fov = lerp(35, 32, u);
+    camPos = lerpVec3([12.25, 13.4, 24.0], [12.25, 13.8, 22.0], u);
+    camTarget = [12.25, 14.3, 0];
+    fov = lerp(43, 40, u);
   } else if (time < 64.7) {
     // S7: SIGNATURE SHOT — Crane rise under & out past blooming vaults so crowds, mist plumes, shaded marble & canopy wave ALL read together!
     const u = smootherstep(55.2, 64.7, time);
@@ -156,8 +156,8 @@ export function getShotState(t) {
 
   // Diurnal Atmosphere Arc: Harsh Noon (0..44) -> Warm Morning Bloom (44..64) -> Twilight Indigo (64..77.5)
   const bloomMorning = smoothstep(54.5, 58.5, time) * (1.0 - smoothstep(63.5, 67.5, time));
-  const duskMix = smoothstep(64.5, 70.5, time);
-  const nightMix = smoothstep(69.5, 75.0, time);
+  const duskMix = smoothstep(64.2, 69.5, time);
+  const nightMix = smoothstep(67.5, 73.5, time);
 
   // Sun elevation & azimuth
   const sunElev = lerp(0.88, 0.42, bloomMorning) * (1.0 - duskMix * 0.65) + 0.08;
@@ -166,7 +166,7 @@ export function getShotState(t) {
 
   const ptfeBacklit = lerp(0.08, 0.24, smoothstep(35.0, 42.0, time)) * (1.0 - nightMix * 0.75);
   const mistIntensity = smoothstep(59.6, 61.2, time) * (1.0 - smoothstep(64.5, 67.0, time));
-  const lanternGlow = smoothstep(69.2, 73.5, time);
+  const lanternGlow = smoothstep(66.8, 71.2, time);
   const crowdDensity = lerp(0.30, 1.0, smoothstep(2.0, 12.5, time));
   const crowdShade = smoothstep(56.8, 63.5, time);
   const fadeOut = smoothstep(76.0, 77.5, time);
