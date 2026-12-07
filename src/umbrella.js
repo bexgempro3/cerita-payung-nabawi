@@ -49,12 +49,12 @@ function createCanopyGeometry() {
 function armTipPosition(sectorIndex, openFrac, rimY) {
   const { angle, isCorner, openRadius } = getArmDirection(sectorIndex);
   const foldedR = isCorner ? 0.38 : 0.34;
-  // Folded arm tips tuck cleanly INSIDE the pleated canopy cone (y=20.6m) below finial (21.7m)
-  const foldedY = DIMS.closedHeight - 1.1;
+  // Closed tips fold straight UP inside the tapered sleeve (y=20.8m); open tips spread to rimY (14.4m / 15.3m)
+  const foldedY = DIMS.closedHeight - 0.85;
   const openTipY = isCorner ? rimY + 0.12 : rimY - 0.34;
   const spread = Math.sin(openFrac * Math.PI * 0.5);
   const r = lerp(foldedR, openRadius, spread);
-  const arcLift = Math.sin(openFrac * Math.PI) * 1.45;
+  const arcLift = Math.sin(openFrac * Math.PI) * 1.15;
   const y = lerp(foldedY, openTipY, openFrac * openFrac * (3 - 2 * openFrac)) + arcLift;
   return {
     r,
@@ -71,8 +71,12 @@ function updateCanopyVertices(geom, openFrac, rimY, breezeTime, breezeAmp) {
   const cols = SECTORS * SUB_ARC + 1;
   const rows = RINGS + 1;
 
-  const crownY = lerp(DIMS.closedHeight - 0.45, rimY + 2.35, openFrac);
-  const crownR = lerp(0.32, 0.85, openFrac);
+  // True inverted-tulip kinematics:
+  // Closed (o=0): center hub sits at mosaic mast collar (14.4m), outer rim tips gather high into brass finial (21.1m) -> sleek vertical column!
+  // Open (o=1): center hub rises to 16.75m/17.65m while outer tips unfold down/out to 14.4m/15.3m!
+  const oSmooth = openFrac * openFrac * (3 - 2 * openFrac);
+  const crownY = lerp(14.35, rimY + 2.35, oSmooth);
+  const crownR = lerp(0.68, 0.86, oSmooth);
 
   const tips = [];
   for (let s = 0; s < SECTORS; s++) {
@@ -80,34 +84,35 @@ function updateCanopyVertices(geom, openFrac, rimY, breezeTime, breezeAmp) {
   }
 
   for (let r = 0; r < rows; r++) {
-    const u = r / RINGS;
+    const u = r / RINGS; // 0 = mast hub collar, 1 = outer perimeter cable at arm tips
     for (let c = 0; c < cols; c++) {
       const s = Math.min(SECTORS - 1, Math.floor(c / SUB_ARC));
       const localFrac = (c - s * SUB_ARC) / SUB_ARC;
       const tipA = tips[s];
       const tipB = tips[(s + 1) % SECTORS];
 
-      // Closed fabric wraps generously OUTSIDE folded steel arms (r ~ 0.84m vs arm 0.38m) -> zero Z-fighting!
-      const wrapExpand = (1.0 - openFrac) * 1.15;
-      const outerX = lerp(tipA.x, tipB.x, localFrac) * (1 + wrapExpand);
-      const outerZ = lerp(tipA.z, tipB.z, localFrac) * (1 + wrapExpand);
+      // Closed outer rim wraps neatly around top finial (r ~ 0.52m, y ~ 21.0m) without hanging below arms
+      const wrapScale = 1.0 + (1.0 - openFrac) * 0.35;
+      const outerX = lerp(tipA.x, tipB.x, localFrac) * wrapScale;
+      const outerZ = lerp(tipA.z, tipB.z, localFrac) * wrapScale;
       const edgeArch = Math.sin(localFrac * Math.PI);
-      const tipDrop = (1.0 - openFrac) * 5.8;
-      const outerY = lerp(tipA.y, tipB.y, localFrac) - tipDrop - edgeArch * lerp(0.06, 0.42, openFrac);
+      const outerY = lerp(tipA.y, tipB.y, localFrac) + (1.0 - openFrac) * 0.25 - edgeArch * lerp(0.03, 0.42, openFrac);
 
       const ang = lerp(tipA.angle, tipA.angle + Math.PI / 4, localFrac);
       const innerX = Math.cos(ang) * crownR;
       const innerZ = Math.sin(ang) * crownR;
 
-      const radCurve = Math.pow(u, lerp(0.75, 0.94, openFrac));
+      const radCurve = Math.pow(u, lerp(0.92, 0.94, openFrac));
       let x = lerp(innerX, outerX, radCurve);
       let z = lerp(innerZ, outerZ, radCurve);
 
-      const chaliceDip = Math.sin(u * Math.PI) * lerp(-0.22, 1.38, openFrac);
-      const pleat = Math.sin(localFrac * Math.PI) * (1.0 - openFrac) * u * 0.14;
-      x += Math.cos(ang) * pleat;
-      z += Math.sin(ang) * pleat;
+      // Gentle outward pleat curve when folded so closed sheath strictly encases folded steel arms
+      const sheathBulge = Math.sin(u * Math.PI) * (1.0 - openFrac) * 0.18;
+      const pleat = Math.sin(localFrac * Math.PI) * (1.0 - openFrac) * Math.sin(u * Math.PI) * 0.12;
+      x += Math.cos(ang) * (sheathBulge + pleat);
+      z += Math.sin(ang) * (sheathBulge + pleat);
 
+      const chaliceDip = Math.sin(u * Math.PI) * lerp(0.0, 1.38, oSmooth);
       const flutter =
         breezeAmp *
         openFrac *
@@ -116,8 +121,8 @@ function updateCanopyVertices(geom, openFrac, rimY, breezeTime, breezeAmp) {
         Math.sin(breezeTime * 2.4 + s * 1.1 + u * 3.0) *
         0.10;
 
-      const clothClearance = Math.sin(u * Math.PI) * openFrac * 0.24;
-      const y = lerp(crownY, outerY, Math.pow(u, 1.08)) - chaliceDip + clothClearance + flutter;
+      const clothClearance = Math.sin(u * Math.PI) * oSmooth * 0.24;
+      const y = lerp(crownY, outerY, Math.pow(u, lerp(1.0, 1.12, oSmooth))) - chaliceDip + clothClearance + flutter;
 
       posAttr.setXYZ(r * cols + c, x, y, z);
     }
@@ -240,9 +245,14 @@ export function createDetailedUmbrella(mats, { rimY = DIMS.openRimLow, cutawayCa
   actuatorCollar.position.y = 11.4;
   group.add(actuatorCollar);
 
-  const upperCrown = new THREE.Mesh(new THREE.ConeGeometry(0.62, 2.2, 8), mats.brass);
-  upperCrown.position.y = rimY + 2.9;
+  const upperCrown = new THREE.Mesh(new THREE.ConeGeometry(0.56, 1.8, 8), mats.brass);
+  upperCrown.position.y = DIMS.closedHeight - 0.1;
   group.add(upperCrown);
+
+  // Solid gilded ceiling boss sealing the canopy center hub cleanly from underneath (S5)
+  const hubBoss = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.68, 0.46, 8), mats.brass);
+  hubBoss.position.y = rimY + 2.2;
+  group.add(hubBoss);
 
   // 4. Cutaway Octagonal Mosaic Casing Panels (y = 6.2 .. 15.2m)
   const casingPanels = [];
@@ -305,8 +315,11 @@ export function createDetailedUmbrella(mats, { rimY = DIMS.openRimLow, cutawayCa
     actuatorCollar.position.y = collarY;
     pistonRod.position.y = collarY - 1.2;
 
-    const crownY = lerp(DIMS.closedHeight - 0.55, rimY + 2.35, o);
-    upperCrown.position.y = crownY + 0.55;
+    const oSmooth = o * o * (3 - 2 * o);
+    const crownY = lerp(14.35, rimY + 2.35, oSmooth);
+    upperCrown.position.y = lerp(DIMS.closedHeight - 0.1, rimY + 3.05, oSmooth);
+    hubBoss.position.y = crownY - 0.14;
+    hubBoss.visible = o > 0.15;
 
     // Front cutaway mosaic inspection doors slide smoothly down & open aside (solid opaque, zero ghostly streaks!)
     if (cutawayCapable && casingPanels.length) {

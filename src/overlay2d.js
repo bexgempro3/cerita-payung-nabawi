@@ -221,16 +221,16 @@ export function createOverlay2D(canvas, vttCues) {
     }
 
     // S6: Alternating 14.4m vs 15.3m Heights + Overlap Clearance
-    if (t >= 45.8 && t <= 54.6) {
-      const a = smoothstep(45.8, 46.6, t) * (1 - smoothstep(53.8, 54.6, t));
+    if (t >= 45.0 && t <= 55.0) {
+      const a = smoothstep(45.0, 45.7, t) * (1 - smoothstep(54.3, 55.0, t));
       pTmp.set(11.4, 14.45, 0);
       drawCallout(ctx, projectPoint(pTmp, camera), "14.4 METER", "TINGGI KELOPAK RENDAH", a, {
-        offsetX: -150,
-        offsetY: 42,
+        offsetX: -145,
+        offsetY: 44,
       });
       pTmp.set(13.1, 15.35, 0);
-      drawCallout(ctx, projectPoint(pTmp, camera), "15.3 METER", "TINGGI KELOPAK ATAS · CELAH 0.9m", a * smoothstep(47.2, 48.2, t), {
-        offsetX: 95,
+      drawCallout(ctx, projectPoint(pTmp, camera), "15.3 METER", "TINGGI KELOPAK ATAS · CELAH 0.9m", a * smoothstep(45.8, 46.6, t), {
+        offsetX: 90,
         offsetY: -55,
       });
     }
